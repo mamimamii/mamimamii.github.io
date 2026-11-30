@@ -1,1 +1,110 @@
-
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dönen Noel Ağacı</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;height:100vh;overflow:hidden;
+ background:radial-gradient(circle,#123b32,#03120f);
+ display:flex;justify-content:center;align-items:center;
+ font-family:Georgia,serif;color:white
+}
+h1{
+ position:absolute;top:25px;
+ letter-spacing:4px;text-shadow:0 0 15px gold
+}
+.scene{perspective:900px;width:280px;height:390px}
+.tree{
+ width:100%;height:100%;position:relative;
+ transform-style:preserve-3d;
+ animation:rotate 12s linear infinite
+}
+@keyframes rotate{
+ from{transform:rotateY(0)}
+ to{transform:rotateY(360deg)}
+}
+.star{
+ position:absolute;top:5px;left:125px;
+ font-size:45px;color:gold;
+ text-shadow:0 0 20px gold
+}
+.layer{
+ position:absolute;left:50%;transform:translateX(-50%);
+ width:0;height:0;
+ border-left:100px solid transparent;
+ border-right:100px solid transparent;
+ border-bottom:145px solid #087344;
+ filter:drop-shadow(0 0 12px #00a86b)
+}
+.l1{top:55px}
+.l2{
+ top:120px;
+ border-left-width:125px;
+ border-right-width:125px;
+ border-bottom-width:165px;
+ border-bottom-color:#075b38
+}
+.l3{
+ top:195px;
+ border-left-width:145px;
+ border-right-width:145px;
+ border-bottom-width:170px;
+ border-bottom-color:#06472e
+}
+.trunk{
+ position:absolute;top:345px;left:115px;
+ width:50px;height:65px;background:#754323
+}
+.decor{position:absolute;width:100%;height:100%;transform-style:preserve-3d}
+.ball{
+ position:absolute;width:13px;height:13px;
+ border-radius:50%;
+ background:radial-gradient(circle at 30% 30%,white,red 40%,darkred);
+ box-shadow:0 0 12px red
+}
+.ball:nth-child(even){
+ background:radial-gradient(circle at 30% 30%,white,gold 40%,#b8860b);
+ box-shadow:0 0 12px gold
+}
+.snow{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(white 2px,transparent 3px),
+ radial-gradient(white 1px,transparent 2px);
+ background-size:90px 90px,130px 130px;
+ animation:snow 8s linear infinite
+}
+@keyframes snow{
+ to{background-position:0 180px,50px 260px}
+}
+</style>
+</head>
+<body>
+<h1>MERRY CHRISTMAS</h1>
+<div class="snow"></div>
+<div class="scene">
+ <div class="tree">
+  <div class="star">★</div>
+  <div class="layer l1"></div>
+  <div class="layer l2"></div>
+  <div class="layer l3"></div>
+  <div class="trunk"></div>
+  <div class="decor" id="decor"></div>
+ </div>
+</div>
+<script>
+const decor=document.getElementById("decor");
+for(let i=0;i<28;i++){
+ const ball=document.createElement("div");
+ ball.className="ball";
+ ball.style.left=(35+Math.random()*210)+"px";
+ ball.style.top=(65+Math.random()*270)+"px";
+ ball.style.transform=`translateZ(${Math.random()*35}px)`;
+ decor.appendChild(ball);
+}
+</script>
+</body>
+</html>
